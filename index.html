@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10K Capital — Michael Kecheng Jin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #FAF7F2;
+      --bg-alt:   #F5F0E8;
+      --ink:      #1a1a2e;
+      --ink-dim:  rgba(26,26,46,0.55);
+      --ink-faint:rgba(26,26,46,0.30);
+      --border:   rgba(26,26,46,0.10);
+      --violet:   #7c6cb0;
+      --teal:     #4d9e97;
+      --coral:    #c4775a;
+      --gold:     #b89f65;
+      --sky:      #6b9cc3;
+      --grad:     linear-gradient(270deg, #7c6cb0, #4d9e97, #c4775a, #b89f65, #7c6cb0);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── Keyframes ── */
+    @keyframes gradientShift {
+      0%   { background-position: 0%   50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0%   50%; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1;    }
+      50%       { opacity: 0.4; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0);    }
+      50%       { transform: translateY(-10px); }
+    }
+
+    /* ── Utility ── */
+    .gradient-text {
+      background: var(--grad);
+      background-size: 400% 400%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 8s ease infinite;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--violet);
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(250,247,242,0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-dim);
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.48rem 1.2rem;
+      border: 1.5px solid var(--violet);
+      border-radius: 999px;
+      color: var(--violet);
+      text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+    }
+    .nav-cta:hover { background: var(--violet); color: #fff; }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 55% at 18% 28%, rgba(124,108,176,0.20) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 55% at 82% 18%, rgba(77,158,151,0.15)  0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 58% 82%, rgba(196,119,90,0.13)  0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; max-width: 860px; animation: fadeUp 0.7s ease both; }
+    .hero-signal {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 2.25rem;
+      animation: pulse 4s ease-in-out infinite;
+    }
+    .hero-signal::before {
+      content: '';
+      display: block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--violet);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .hero-h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 300;
+      color: var(--ink-dim);
+      max-width: 580px;
+      margin: 0 auto 0.85rem;
+    }
+    .hero-quote {
+      font-size: 0.98rem;
+      font-style: italic;
+      color: var(--ink-faint);
+      margin-bottom: 3.25rem;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3.5rem;
+      flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+    .hero-cta-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2.5rem;
+    }
+    .btn-primary {
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      background: var(--grad);
+      background-size: 400% 400%;
+      animation: gradientShift 6s ease infinite;
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(124,108,176,0.35);
+    }
+    .btn-ghost {
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      color: var(--ink-dim);
+      text-decoration: none;
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .btn-ghost:hover { border-color: var(--violet); color: var(--violet); }
+
+    /* ── Section base ── */
+    section { padding: 7rem 2rem; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0.75rem 0 1rem;
+    }
+    .section-header p {
+      font-size: 1.05rem;
+      color: var(--ink-dim);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    /* ── Thesis ── */
+    #thesis { background: var(--bg); }
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .thesis-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.6rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .thesis-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--grad);
+      background-size: 400% 400%;
+      animation: gradientShift 6s ease infinite;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .thesis-card:hover { background: #ede8de; transform: translateY(-4px); }
+    .thesis-card:hover::before { opacity: 1; }
+    .thesis-icon { font-size: 1.7rem; margin-bottom: 1rem; line-height: 1; }
+    .thesis-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+      color: var(--violet);
+    }
+    .thesis-card p { font-size: 0.88rem; color: var(--ink-dim); line-height: 1.68; }
+
+    /* ── Edge / Value Props ── */
+    #edge { background: var(--bg-alt); }
+    .edge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .edge-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .edge-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(26,26,46,0.08);
+    }
+    .edge-tag {
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+    }
+    .tag-v { background: rgba(124,108,176,0.12); color: var(--violet); }
+    .tag-t { background: rgba(77,158,151,0.12);  color: var(--teal);   }
+    .tag-c { background: rgba(196,119,90,0.12);  color: var(--coral);  }
+    .tag-g { background: rgba(184,159,101,0.14); color: var(--gold);   }
+    .tag-s { background: rgba(107,156,195,0.12); color: var(--sky);    }
+    .edge-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+    .edge-card p { font-size: 0.9rem; color: var(--ink-dim); line-height: 1.72; }
+
+    /* ── Co-investors ── */
+    #coinvestors {
+      background: var(--bg);
+      padding: 3.5rem 2rem;
+      text-align: center;
+    }
+    #coinvestors h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 1.75rem;
+    }
+    .pill-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+    .pill {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.45rem 1.15rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--ink-dim);
+      background: var(--bg-alt);
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .pill:hover { border-color: var(--violet); color: var(--violet); }
+
+    /* ── Founder ── */
+    #founder { background: var(--bg-alt); }
+    .founder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .founder-image-wrap {
+      aspect-ratio: 1;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .founder-initials {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(4rem, 8vw, 7rem);
+      font-weight: 700;
+      line-height: 1;
+      animation: float 6s ease-in-out infinite;
+    }
+    .founder-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2rem;
+    }
+    .founder-role {
+      font-size: 0.9rem;
+      color: var(--ink-dim);
+      margin-bottom: 1.5rem;
+    }
+    .founder-bio {
+      font-size: 1rem;
+      color: var(--ink-dim);
+      line-height: 1.82;
+      margin-bottom: 2rem;
+    }
+    .founder-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .highlight {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+    }
+    .highlight-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+    .highlight-key { font-size: 0.76rem; color: var(--ink-dim); margin-top: 0.12rem; }
+    .founder-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .founder-link {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--violet);
+      text-decoration: none;
+      border-bottom: 1.5px solid rgba(124,108,176,0.35);
+      padding-bottom: 2px;
+      transition: border-color 0.25s;
+    }
+    .founder-link:hover { border-color: var(--violet); }
+
+    /* ── Portfolio ── */
+    #portfolio { background: var(--bg-alt); }
+    .portfolio-filter {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+    .filter-btn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink-dim);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--violet);
+      border-color: var(--violet);
+      color: #fff;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+    .port-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      opacity: 0;
+    }
+    .port-card.visible {
+      animation: fadeUp 0.5s ease both;
+      opacity: 1;
+    }
+    .port-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 36px rgba(26,26,46,0.08);
+    }
+    .port-card[data-hidden="true"] { display: none; }
+    .port-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .port-logo {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .port-meta { flex: 1; min-width: 0; }
+    .port-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .port-sector {
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+      margin-top: 0.1rem;
+    }
+    .port-status {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .s-active  { color: var(--violet); border-color: rgba(124,108,176,0.4); background: rgba(124,108,176,0.08); }
+    .s-exited  { color: var(--teal);   border-color: rgba(77,158,151,0.4);  background: rgba(77,158,151,0.08); }
+    .s-stealth { color: var(--ink-dim); border-color: var(--border);        background: transparent; }
+    .s-fund    { color: var(--gold);   border-color: rgba(184,159,101,0.4); background: rgba(184,159,101,0.08); }
+    .port-desc {
+      font-size: 0.875rem;
+      color: var(--ink-dim);
+      line-height: 1.68;
+      margin-bottom: 1.1rem;
+    }
+    .port-quote {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--ink-faint);
+      border-left: 2px solid var(--border);
+      padding-left: 0.75rem;
+      margin-bottom: 1.1rem;
+      line-height: 1.6;
+    }
+    .port-data {
+      display: flex;
+      gap: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .port-data-item span { display: block; }
+    .port-data-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .port-data-key {
+      font-size: 0.65rem;
+      color: var(--ink-faint);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 0.1rem;
+    }
+
+    /* ── Contact ── */
+    #contact {
+      background: var(--bg);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #contact::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 65% 60% at 50% -5%, rgba(124,108,176,0.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #contact h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0.75rem auto 1rem;
+      max-width: 700px;
+    }
+    #contact > .container > p {
+      font-size: 1rem;
+      color: var(--ink-dim);
+      max-width: 480px;
+      margin: 0 auto 3rem;
+      line-height: 1.75;
+    }
+    .contact-form { max-width: 540px; margin: 0 auto; text-align: left; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-bottom: 0.45rem;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-alt);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--violet);
+      box-shadow: 0 0 0 3px rgba(124,108,176,0.12);
+    }
+    .form-group textarea { min-height: 110px; resize: vertical; }
+    .btn-submit {
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: 10px;
+      background: var(--grad);
+      background-size: 400% 400%;
+      animation: gradientShift 6s ease infinite;
+      color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(124,108,176,0.35);
+    }
+    .contact-alt {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--ink-faint);
+      text-align: center;
+    }
+    .contact-alt a { color: var(--violet); text-decoration: none; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .footer-copy { font-size: 0.76rem; color: var(--ink-faint); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-size: 0.76rem;
+      color: var(--ink-dim);
+      text-decoration: none;
+      transition: color 0.25s;
+    }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .thesis-grid { grid-template-columns: repeat(2, 1fr); }
+      .edge-grid   { grid-template-columns: repeat(2, 1fr); }
+      .founder-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .founder-image-wrap { max-width: 300px; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 4.5rem 1.25rem; }
+      .nav-links li:not(:last-child) { display: none; }
+      .thesis-grid { grid-template-columns: 1fr; }
+      .edge-grid   { grid-template-columns: 1fr; }
+      .hero-stats  { gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+    @media (max-width: 400px) {
+      .hero-stats { flex-direction: column; align-items: center; }
+      .hero-cta-row { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo gradient-text">10K Capital</a>
+    <ul class="nav-links">
+      <li><a href="#thesis">Thesis</a></li>
+      <li><a href="#edge">Why Us</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#founder">Michael</a></li>
+      <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── Hero ── -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-signal">Deploying Capital</div>
+    <h1 class="hero-h1">
+      Backing founders<br />who build the<br />
+      <span class="gradient-text">next internet.</span>
+    </h1>
+    <p class="hero-sub">
+      10K Capital is an early-stage fund investing in crypto infrastructure,
+      DeFi, and AI-native protocols — at the moment conviction is highest
+      and the price is lowest.
+    </p>
+    <p class="hero-quote">
+      "The best investments don't feel obvious. They feel early."
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num gradient-text">$20M</div>
+        <div class="stat-label">AUM</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num gradient-text">Pre / Seed</div>
+        <div class="stat-label">Stage</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num gradient-text">4</div>
+        <div class="stat-label">Thesis Areas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num gradient-text">$250K+</div>
+        <div class="stat-label">Check Size</div>
+      </div>
+    </div>
+    <div class="hero-cta-row">
+      <a href="#contact" class="btn-primary">Pitch Us</a>
+      <a href="#thesis" class="btn-ghost">Our Thesis →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Thesis ── -->
+<section id="thesis">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Investment Thesis</div>
+      <h2>Where We Place Bets</h2>
+      <p>
+        We focus on four areas where we believe sustained structural shifts
+        will generate outsized, category-defining returns.
+      </p>
+    </div>
+    <div class="thesis-grid">
+      <div class="thesis-card">
+        <div class="thesis-icon">⬡</div>
+        <h3>Crypto Infrastructure</h3>
+        <p>
+          Layer 1s, rollups, sequencers, and the middleware that makes
+          decentralized networks performant enough for billions of users.
+          We back picks-and-shovels plays before the gold rush arrives.
+        </p>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-icon">◈</div>
+        <h3>DeFi & Financial Primitives</h3>
+        <p>
+          On-chain credit, real-world asset tokenization, and next-generation
+          exchange infrastructure. The rails of the open financial system
+          are still being laid — we want to own the rails.
+        </p>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-icon">◎</div>
+        <h3>AI × Crypto Convergence</h3>
+        <p>
+          Decentralized compute, verifiable inference, and autonomous agent
+          economies. When AI needs trust and crypto needs intelligence,
+          the intersection becomes the most valuable real estate on the internet.
+        </p>
+      </div>
+      <div class="thesis-card">
+        <div class="thesis-icon">✦</div>
+        <h3>Consumer & Social Crypto</h3>
+        <p>
+          Apps that make crypto invisible and value undeniable — gaming,
+          identity, social graphs, and creator economies where ownership
+          is the default, not the exception.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Edge / Why Us ── -->
+<section id="edge">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Why 10K Capital</div>
+      <h2>An Edge Worth Having</h2>
+      <p>
+        We're not just check-writers. We're former builders who think like
+        founders and move at founder speed.
+      </p>
+    </div>
+    <div class="edge-grid">
+      <div class="edge-card">
+        <span class="edge-tag tag-v">Founder's Lens</span>
+        <h3>We Think Like Builders</h3>
+        <p>
+          Michael has built products and companies before writing a single
+          check. We read your pitch the way a founder reads a design doc —
+          looking for insight, not just metrics.
+        </p>
+      </div>
+      <div class="edge-card">
+        <span class="edge-tag tag-t">Network as Utility</span>
+        <h3>Tier-1 Co-investor Access</h3>
+        <p>
+          Our portfolio sits alongside Sequoia, a16z, Paradigm, and Dragonfly.
+          That means your deal gets real signal — and your cap table opens
+          doors before your Series A roadshow even starts.
+        </p>
+      </div>
+      <div class="edge-card">
+        <span class="edge-tag tag-c">Speed & Conviction</span>
+        <h3>Decision in Days, Not Months</h3>
+        <p>
+          We make term-sheet decisions in under two weeks. No 12-partner
+          committee, no death-by-due-diligence. High conviction means
+          moving when it matters most.
+        </p>
+      </div>
+      <div class="edge-card">
+        <span class="edge-tag tag-g">Generational Alignment</span>
+        <h3>We're Playing the Same Game</h3>
+        <p>
+          At 4 years into a career and managing a $20M fund, Michael is
+          on the same 10-year horizon as the founders he backs. No legacy
+          LPs to satisfy — just pure alignment with your long-term outcome.
+        </p>
+      </div>
+      <div class="edge-card">
+        <span class="edge-tag tag-s">Hands-On Support</span>
+        <h3>Beyond the Board Seat</h3>
+        <p>
+          Product feedback, hiring intros, tokenomics design, go-to-market
+          structure — we embed where it matters most and step back when
+          you don't need us.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Co-investors ── -->
+<section id="coinvestors">
+  <div class="container">
+    <h2>Co-investing Alongside</h2>
+    <div class="pill-list">
+      <span class="pill">Sequoia Capital</span>
+      <span class="pill">Andreessen Horowitz</span>
+      <span class="pill">Paradigm</span>
+      <span class="pill">Dragonfly</span>
+      <span class="pill">Multicoin Capital</span>
+      <span class="pill">Pantera Capital</span>
+      <span class="pill">Coinbase Ventures</span>
+      <span class="pill">Binance Labs</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Portfolio ── -->
+<section id="portfolio">
+  <div class="container">
+    <div class="section-header">
+      <div class="label">Portfolio</div>
+      <h2>Companies We Back</h2>
+      <p>
+        Early conviction in founders building foundational infrastructure,
+        financial primitives, and consumer applications for the open internet.
+      </p>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="portfolio-filter">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="infra">Infrastructure</button>
+      <button class="filter-btn" data-filter="ai">AI × Crypto</button>
+      <button class="filter-btn" data-filter="defi">DeFi</button>
+      <button class="filter-btn" data-filter="physical">Physical AI</button>
+    </div>
+
+    <div class="portfolio-grid" id="portfolioGrid">
+
+      <!-- Sahara AI -->
+      <div class="port-card" data-category="ai">
+        <div class="port-header">
+          <div class="port-logo" style="background:linear-gradient(135deg,#7c6cb0,#4d9e97)">S</div>
+          <div class="port-meta">
+            <div class="port-name">Sahara AI</div>
+            <div class="port-sector">Decentralized AI Infrastructure</div>
+          </div>
+          <span class="port-status s-active">Active</span>
+        </div>
+        <p class="port-desc">
+          Decentralized AI platform enabling collaborative intelligence — users and organizations
+          contribute data and models while retaining ownership and earning rewards.
+        </p>
+        <div class="port-data">
+          <div class="port-data-item">
+            <span class="port-data-val">Series A</span>
+            <span class="port-data-key">Stage</span>
+          </div>
+          <div class="port-data-item">
+            <span class="port-data-val">$49M</span>
+            <span class="port-data-key">Raised</span>
+          </div>
+          <div class="port-data-item">
+            <span class="port-data-val">Dragonfly</span>
+            <span class="port-data-key">Co-investor</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vana -->
+      <div class="port-card" data-category="ai">
+        <div class="port-header">
+          <div class="port-logo" style="background:linear-gradient(135deg,#4d9e97,#6b9cc3)">V</div>
+          <div class="port-meta">
+            <div class="port-name">Vana</div>
+            <div class="port-sector">User-Owned Data × AI</div>
+          </div>
+          <span class="port-status s-active">Active</span>
+        </div>
+        <p class="port-desc">
+          Network where users pool and monetize personal data for AI training through
+          decentralized data DAOs — making individuals the beneficiaries of their own data.
+        </p>
+        <div class="port-data">
+          <div class="port-data-item">
+            <span class="port-data-val">Series A</span>
+            <span class="port-data-key">Stage</span>
+          </div>
+          <div class="port-data-item">
+            <span class="port-data-val">$25M</span>
+            <span class="port-data-key">Raised</span>
+          </div>
+          <div class="port-data-item">
+            <span class="port-data-val">Paradigm</span>
+            <span class="port-data-key">Co-investor</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MegaETH -->
+      <div class="port-card" data-category="infra">
+        <div class="port-header">
+          <div class="port-logo" style="background:linear-gradient(135deg,#c4775a,#b89f65)">M</div>
+          <div class="port-meta">
+            <div class="port-name">MegaETH</div>
+            <div class="port-sector">L1 Blockchain · Real-Time EVM</div>
+          </div>
+          <span class="port-status s-active">Active</span>
+        </div>
+        <p class="port-desc">
+          First real-time EVM blockchain — 100,000+ TPS with millisecond latency,
+          bringing internet-speed performance to fully EVM-compatible smart contracts.
+        </p>
+        <div class="port-data">
+          <div class="port-data-item">
+            <span class="port-data-val">$20M</span>
+            <span class="port-data-key">Seed</span>
+          </div>
+          <div class="port-data-item">
+            <span class="port-data-val">$450M</span>
+            <span class="port-data-key">Token Sale</span>
+          </div>
+          <div class="port-data-item">
+            <span class="port-data-val">Vitalik</span>
+            <span class="port-data-key">Backed by</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flock -->
+      <div class="port-card" data-category="ai">
+        <div class="port-header">
+          <div class="port-logo" style="background:linear-gradient(135deg,#7c6cb0,#c4775a)">F</div>
+          <div class="port-meta">
+            <div class="port-name">Flock.io</div>
+            <div class="port-sector">Federated AI Training</div>
+          </div>
+          <span class="port-status s-active">Active</span>
+        </div>
+        <p class="port-desc">
+          Decentralized AI training platform combining federated learning with blockchain —
+          enabling privacy-preserving model development without centralizing sensitive data.
+        </p>
+        <div class="port-data">
+          <div class="port-data-item">
+            <span class="port-data-val">Seed</span>
+            <span class="port-data-key">Stage</span>
+          </div>
+          <div class="port-data-item">
+            <span class="port-data-val">$11M</span>
+            <span class="port-data-key">Raised</span>
+          </div>
+          <div class="port-data-item">
+            <span class="port-data-val">Lightspeed</span>
+            <span class="port-data-key">Co-investor</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hyperbolic -->
+      <div class="port-card" data-category="ai">
+        <div class="port-header">
+          <div class="port-logo" style="background:linear-gradient(135deg,#b89f65,#7c6cb0)">H</div>
+          <div class="port-meta">
+            <div class="port-name">Hyperbolic</div>
+            <div class="port-sector">Decentralized AI Compute</div>
+          </div>
+          <span class="port-status s-active">Active</span>
+        </div>
+        <p class="port-desc">
+          Open-access AI cloud with decentralized GPU marketplace and serverless inference —
+          democratizing compute so any developer can access frontier-grade AI infrastructure.
+        </p>
+        <div class="port-data">
+          <div class="port-data-item">
+            <span class="port-data-val">Series A</span>
+            <span class="port-data-key">Stage</span>
+          </div>
+          <div class="port-data-item">
+            <span class="port-data-val">$20M</span>
+            <span class="port-data-key">Raised</span>
+          </div>
+          <div class="port-data-item">
+            <span class="port-data-val">Polychain</span>
+            <span class="port-data-key">Co-investor</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sonic -->
+      <div class="port-card" data-category="infra">
+        <div class="port-header">
+          <div class="port-logo" style="background:linear-gradient(135deg,#4d9e97,#b89f65)">S</div>
+          <div class="port-meta">
+            <div class="port-name">Sonic</div>
+            <div class="port-sector">High-Performance L1 Blockchain</div>
+          </div>
+          <span class="port-status s-active">Active</span>
+        </div>
+        <p class="port-desc">
+          The fastest EVM Layer 1 — 10,000 TPS with sub-second finality,
+          purpose-built for DeFi applications that demand real-time settlement and throughput.
+        </p>
+        <div class="port-data">
+          <div class="port-data-item">
+            <span class="port-data-val">Growth</span>
+            <span class="port-data-key">Stage</span>
+          </div>
+          <div class="port-data-item">
+            <span class="port-data-val">10K TPS</span>
+            <span class="port-data-key">Throughput</span>
+          </div>
+          <div class="port-data-item">
+            <span class="port-data-val">&lt;1s</span>
+            <span class="port-data-key">Finality</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Donut -->
+      <div class="port-card" data-category="ai">
+        <div class="port-header">
+          <div class="port-logo" style="background:linear-gradient(135deg,#c4775a,#4d9e97)">D</div>
+          <div class="port-meta">
+            <div class="port-name">Donut</div>
+            <div class="port-sector">AI-Powered Crypto Browser</div>
+          </div>
+          <span class="port-status s-active">Active</span>
+        </div>
+        <p class="port-desc">
+          Agentic crypto browser that autonomously executes on-chain trades and strategies —
+          turning natural language intent into signed, verified blockchain transactions.
+        </p>
+        <div class="port-data">
+          <div class="port-data-item">
+            <span class="port-data-val">Seed</span>
+            <span class="port-data-key">Stage</span>
+          </div>
+          <div class="port-data-item">
+            <span class="port-data-val">$22M</span>
+            <span class="port-data-key">Raised</span>
+          </div>
+          <div class="port-data-item">
+            <span class="port-data-val">160K+</span>
+            <span class="port-data-key">Waitlist</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gradient -->
+      <div class="port-card" data-category="ai">
+        <div class="port-header">
+          <div class="port-logo" style="background:linear-gradient(135deg,#6b9cc3,#7c6cb0)">G</div>
+          <div class="port-meta">
+            <div class="port-name">Gradient</div>
+            <div class="port-sector">Decentralized AI Runtime</div>
+          </div>
+          <span class="port-status s-active">Active</span>
+        </div>
+        <p class="port-desc">
+          Edge-compute network for decentralized AI — users monetize idle compute
+          via browser extension while powering a distributed inference and data layer.
+        </p>
+        <div class="port-data">
+          <div class="port-data-item">
+            <span class="port-data-val">Seed</span>
+            <span class="port-data-key">Stage</span>
+          </div>
+          <div class="port-data-item">
+            <span class="port-data-val">$10M</span>
+            <span class="port-data-key">Raised</span>
+          </div>
+          <div class="port-data-item">
+            <span class="port-data-val">Pantera</span>
+            <span class="port-data-key">Co-investor</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- StableStack -->
+      <div class="port-card" data-category="defi">
+        <div class="port-header">
+          <div class="port-logo" style="background:linear-gradient(135deg,#b89f65,#4d9e97)">S</div>
+          <div class="port-meta">
+            <div class="port-name">StableStack</div>
+            <div class="port-sector">Stablecoin Infrastructure</div>
+          </div>
+          <span class="port-status s-active">Active</span>
+        </div>
+        <p class="port-desc">
+          Modular stablecoin infrastructure layer enabling protocols to deploy
+          customized, yield-bearing stable assets with composable risk parameters.
+        </p>
+        <div class="port-data">
+          <div class="port-data-item">
+            <span class="port-data-val">Pre-seed</span>
+            <span class="port-data-key">Stage</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gravotu -->
+      <div class="port-card" data-category="defi">
+        <div class="port-header">
+          <div class="port-logo" style="background:linear-gradient(135deg,#7c6cb0,#b89f65)">G</div>
+          <div class="port-meta">
+            <div class="port-name">Gravotu</div>
+            <div class="port-sector">DeFi Protocol</div>
+          </div>
+          <span class="port-status s-active">Active</span>
+        </div>
+        <p class="port-desc">
+          Next-generation DeFi primitive focused on capital efficiency and
+          sustainable on-chain yield — built for the institutions coming onchain.
+        </p>
+        <div class="port-data">
+          <div class="port-data-item">
+            <span class="port-data-val">Pre-seed</span>
+            <span class="port-data-key">Stage</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Axis Robotics -->
+      <div class="port-card" data-category="physical">
+        <div class="port-header">
+          <div class="port-logo" style="background:linear-gradient(135deg,#4d9e97,#c4775a)">A</div>
+          <div class="port-meta">
+            <div class="port-name">Axis Robotics</div>
+            <div class="port-sector">Physical AI Infrastructure</div>
+          </div>
+          <span class="port-status s-active">Active</span>
+        </div>
+        <p class="port-desc">
+          Decentralized physical AI infrastructure using simulation and crypto incentives
+          for verifiable robot intelligence — registering data, models, and skills on-chain.
+        </p>
+        <div class="port-data">
+          <div class="port-data-item">
+            <span class="port-data-val">Pre-seed</span>
+            <span class="port-data-key">Stage</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Funes -->
+      <div class="port-card" data-category="physical">
+        <div class="port-header">
+          <div class="port-logo" style="background:linear-gradient(135deg,#c4775a,#7c6cb0)">F</div>
+          <div class="port-meta">
+            <div class="port-name">Funes</div>
+            <div class="port-sector">Embodied AI / Robotics</div>
+          </div>
+          <span class="port-status s-active">Active</span>
+        </div>
+        <p class="port-desc">
+          Building the memory and perception layer for embodied AI systems —
+          enabling robots to learn from, store, and reason about real-world experience at scale.
+        </p>
+        <div class="port-data">
+          <div class="port-data-item">
+            <span class="port-data-val">Pre-seed</span>
+            <span class="port-data-key">Stage</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /portfolio-grid -->
+  </div>
+</section>
+
+<!-- ── Founder ── -->
+<section id="founder">
+  <div class="container">
+    <div class="founder-grid">
+      <div class="founder-image-wrap">
+        <div class="founder-initials gradient-text">MJ</div>
+      </div>
+      <div>
+        <div class="label" style="margin-bottom:.75rem">The GP</div>
+        <div class="founder-name">Michael Kecheng Jin</div>
+        <div class="founder-role">Founder &amp; General Partner · 10K Capital</div>
+        <p class="founder-bio">
+          Michael manages 10K Capital, a $20M early-stage fund backing
+          crypto, DeFi, and AI-native companies at the pre-seed and seed
+          stages. In just 4 years of professional experience, he has built
+          a portfolio alongside some of the most prominent funds in the
+          industry — proof that conviction and pattern recognition matter
+          more than tenure.
+          <br /><br />
+          Before investing, Michael operated across product, growth, and
+          business development in high-growth tech environments, giving him
+          a ground-level understanding of what great founding teams look
+          like — and what separates good ideas from breakout companies.
+        </p>
+        <div class="founder-highlights">
+          <div class="highlight">
+            <div class="highlight-val gradient-text">$20M</div>
+            <div class="highlight-key">Capital Managed</div>
+          </div>
+          <div class="highlight">
+            <div class="highlight-val gradient-text">4yr</div>
+            <div class="highlight-key">Professional Experience</div>
+          </div>
+          <div class="highlight">
+            <div class="highlight-val gradient-text">Pre/Seed</div>
+            <div class="highlight-key">Primary Stage</div>
+          </div>
+          <div class="highlight">
+            <div class="highlight-val gradient-text">4</div>
+            <div class="highlight-key">Core Thesis Areas</div>
+          </div>
+        </div>
+        <div class="founder-links">
+          <a href="https://www.linkedin.com/in/michael-kecheng-jin" target="_blank" class="founder-link">LinkedIn ↗</a>
+          <a href="https://10kventures.xyz" target="_blank" class="founder-link">Fund Website ↗</a>
+          <a href="mailto:michael@10kventures.xyz" class="founder-link">Email ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Contact ── -->
+<section id="contact">
+  <div class="container" style="position:relative">
+    <div class="label" style="margin-bottom:.75rem">Start a Conversation</div>
+    <h2>Ready to build<br /><span class="gradient-text">something lasting?</span></h2>
+    <p>
+      Whether you're raising your first round or looking for a conviction-first
+      co-investor, we'd love to hear from you.
+    </p>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Satoshi Nakamoto" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@company.xyz" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Project / Company</label>
+        <input type="text" placeholder="What are you building?" />
+      </div>
+      <div class="form-group">
+        <label>Stage</label>
+        <select>
+          <option value="">Select stage...</option>
+          <option>Idea / Pre-product</option>
+          <option>Pre-seed</option>
+          <option>Seed</option>
+          <option>Series A+</option>
+          <option>Just want to connect</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell us more</label>
+        <textarea placeholder="What are you building, why now, and why you?"></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Send Message →</button>
+      <p class="contact-alt">
+        Or email directly: <a href="mailto:michael@10kventures.xyz">michael@10kventures.xyz</a>
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer>
+  <div class="container footer-inner">
+    <a href="#hero" class="footer-logo gradient-text">10K Capital</a>
+    <span class="footer-copy">© 2026 10K Capital. All rights reserved.</span>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/michael-kecheng-jin" target="_blank">LinkedIn</a>
+      <a href="https://10kventures.xyz" target="_blank">Website</a>
+      <a href="mailto:michael@10kventures.xyz">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll-triggered active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 90) current = s.id;
+    });
+    navLinks.forEach(a => {
+      const isActive = a.getAttribute('href') === '#' + current;
+      if (!a.classList.contains('nav-cta')) {
+        a.style.color = isActive ? 'var(--ink)' : '';
+      }
+    });
+  });
+
+  // Form submit handler
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.opacity = '0.75';
+    btn.disabled = true;
+  }
+
+  // Staggered thesis card entrance
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationDelay = (i * 0.08) + 's';
+        entry.target.style.animation = 'fadeUp 0.55s ease both';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.thesis-card, .edge-card').forEach(el => observer.observe(el));
+
+  // Portfolio scroll-in
+  const portObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 70);
+        portObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.port-card').forEach(el => portObserver.observe(el));
+
+  // Portfolio filter
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.port-card').forEach(card => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.dataset.hidden = match ? 'false' : 'true';
+        if (match && !card.classList.contains('visible')) {
+          card.classList.add('visible');
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
